@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#315bea">
+  <title>My Daily Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>My Daily Buddy</h1>
+      <p>Organise your office, home and fitness life in one place.</p>
+    </div>
+    <button id="notifyBtn" class="icon-btn" title="Enable reminders">🔔</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-section="office">🏢 Office Task</button>
+    <button class="tab" data-section="home">🏠 Home Task</button>
+    <button class="tab" data-section="fitness">💪 Fitness Task</button>
+    <button class="tab tracker-tab" data-section="tracker">🎯 Daily Tracker</button>
+  </nav>
+
+  <main class="container">
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Today's Progress</span>
+        <strong id="progressValue">0%</strong>
+        <small id="progressText">0 / 7 completed</small>
+      </article>
+      <article class="stat-card">
+        <span>Daily Streak</span>
+        <strong>🔥 <b id="streakValue">0</b></strong>
+        <small>Keep it going!</small>
+      </article>
+      <article class="stat-card">
+        <span>Focus Sessions</span>
+        <strong id="focusCount">0</strong>
+        <small>Today</small>
+      </article>
+      <article class="stat-card">
+        <span>Walking Breaks</span>
+        <strong id="walkCount">0</strong>
+        <small>Today</small>
+      </article>
+    </section>
+
+    <section id="tracker" class="page-section active-section">
+      <div class="two-col">
+        <article class="card">
+          <div class="card-title">
+            <h2>📅 Daily Tracker</h2>
+            <span id="trackerCount">0/7</span>
+          </div>
+          <div id="trackerList"></div>
+          <button id="addCustomBtn" class="outline-btn">＋ Add Custom Task</button>
+        </article>
+
+        <div>
+          <article class="card timer-card">
+            <div class="card-title"><h2>🕒 Focus Timer</h2></div>
+            <div class="timer-presets">
+              <button data-min="25" class="preset active">25 Min</button>
+              <button data-min="45" class="preset">45 Min</button>
+              <button data-min="60" class="preset">60 Min</button>
+            </div>
+            <div id="timerDisplay">25:00</div>
+            <p>Focus on your goal!</p>
+            <button id="timerStart" class="primary-btn">▶ Start Focus</button>
+            <button id="timerReset" class="link-btn">Reset</button>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <h2>🕒 Today's Schedule</h2>
+              <button id="addScheduleBtn" class="text-btn">View/Add</button>
+            </div>
+            <div id="scheduleList"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="office" class="page-section">
+      <div class="card task-panel">
+        <h2>🏢 Office Tasks</h2>
+        <div class="add-row">
+          <input id="officeInput" placeholder="Add an office task...">
+          <button class="primary-btn add-task" data-type="office">Add</button>
+        </div>
+        <div id="officeTasks"></div>
+      </div>
+    </section>
+
+    <section id="home" class="page-section">
+      <div class="card task-panel">
+        <h2>🏠 Home Tasks</h2>
+        <div class="add-row">
+          <input id="homeInput" placeholder="Add a home task...">
+          <button class="primary-btn add-task" data-type="home">Add</button>
+        </div>
+        <div id="homeTasks"></div>
+      </div>
+    </section>
+
+    <section id="fitness" class="page-section">
+      <div class="card task-panel">
+        <h2>💪 Fitness Tasks</h2>
+        <div class="add-row">
+          <input id="fitnessInput" placeholder="Add a fitness task...">
+          <button class="primary-btn add-task" data-type="fitness">Add</button>
+        </div>
+        <div id="fitnessTasks"></div>
+      </div>
+    </section>
+
+    <section class="task-overview">
+      <article class="card mini-task">
+        <h3>🏢 Office Tasks</h3>
+        <div id="officeMini"></div>
+      </article>
+      <article class="card mini-task">
+        <h3>🏠 Home Tasks</h3>
+        <div id="homeMini"></div>
+      </article>
+      <article class="card mini-task">
+        <h3>💪 Fitness Tasks</h3>
+        <div id="fitnessMini"></div>
+      </article>
+    </section>
+
+    <section class="metrics-grid">
+      <article class="card metric">
+        <h3>💧 Water Intake</h3>
+        <strong id="waterValue">0 / 8</strong>
+        <button class="small-btn" id="waterAdd">＋ Glass</button>
+        <div class="bar"><i id="waterBar"></i></div>
+      </article>
+      <article class="card metric">
+        <h3>👣 Steps</h3>
+        <strong id="stepsValue">0</strong>
+        <small>Goal: 5000</small>
+        <button class="small-btn" id="stepsAdd">＋ 250</button>
+      </article>
+      <article class="card metric">
+        <h3>📱 Screen Time</h3>
+        <strong id="screenValue">0m</strong>
+        <button class="small-btn" id="screenAdd">＋ 15 min</button>
+      </article>
+      <article class="card metric">
+        <h3>🌙 Sleep</h3>
+        <strong id="sleepValue">0h 0m</strong>
+        <button class="small-btn" id="sleepSet">Set Sleep</button>
+      </article>
+      <article class="card metric">
+        <h3>📊 Weekly Progress</h3>
+        <strong id="weeklyValue">0%</strong>
+        <small>Goal completion</small>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-section="tracker">🏠<span>Home</span></button>
+    <button data-section="office">🏢<span>Office</span></button>
+    <button data-section="home">🏠<span>Home</span></button>
+    <button data-section="fitness">💪<span>Fitness</span></button>
+    <button data-section="tracker">🎯<span>Tracker</span></button>
+  </nav>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button id="closeModal" class="close">×</button>
+      <h2 id="modalTitle">Add</h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
